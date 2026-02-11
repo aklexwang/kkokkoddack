@@ -1,0 +1,28 @@
+★ To show icons and koko video when deploying to Netlify ★
+
+■ Must follow: Upload "contents of web folder" only
+  • Open build\web folder -> Select all items inside (not the folder itself!)
+  • index.html, main.dart.js, assets, canvaskit, icons, favicon.png, netlify.toml etc.
+    must be at the top level when dragged.
+  • If you upload the "web" folder as a whole, URL becomes /web/ and asset paths
+    break - icons (X boxes) and video won't show.
+
+■ Method 1: Upload as ZIP (recommended)
+  1. From project root: flutter build web
+  2. Create ZIP in PowerShell (contents of build\web only):
+     Compress-Archive -Path "build\web\*" -DestinationPath "kkokkoddack_netlify.zip" -Force
+  3. Drag kkokkoddack_netlify.zip to https://app.netlify.com/drop
+     (Upload the ZIP file itself, don't extract.)
+
+■ Method 2: Drag folder contents
+  1. Open build\web folder.
+  2. Ctrl+A to select all (index.html, assets, canvaskit, ...).
+  3. Drag selected items to https://app.netlify.com/drop
+
+■ If icons/video still don't show after deploy
+  • Try opening URL in incognito/private window.
+  • Check if these URLs return JSON/file:
+    https://[yoursite]/assets/FontManifest.json
+    https://[yoursite]/assets/assets/koko.mp4
+  • 404 -> deployment doesn't have web contents at root. Use Method 1 again.
+  • If OK but app shows X -> Clear site data/cache in browser and refresh.

@@ -1,0 +1,9 @@
+{
+    "name": "꼬꼬댁 - 실시간 정보 거래",
+    "short_name": "꼬꼬댁",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0D0221",
+    "theme_color": "#0D0221",
+    "orientation": "any"
+}
